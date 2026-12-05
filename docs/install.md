@@ -1,4 +1,4 @@
-# 📥 Install
+# 📋 Install — Runbook Procedure
 
 [← Back to README](../README.md)
 
@@ -12,32 +12,29 @@ The same corruption hits Bionic, because Bionic runs inside LM Studio's Electron
 
 ---
 
-## Requirements
+## Before you start
 
-- Windows 10 or 11
-- PowerShell 7 (`-AsByteStream` is PowerShell 7 syntax; `-Encoding Byte` is rejected in PowerShell 7)
-- LM Studio and Bionic fully closed before you touch any file
+- [ ] Windows 10 or 11
+- [ ] PowerShell 7 (`-AsByteStream` is PowerShell 7 syntax; `-Encoding Byte` is rejected in PowerShell 7)
+- [ ] LM Studio and Bionic fully closed before you touch any file — check Task Manager, no `LM Studio.exe` may be running
 
-## Setup
+## Procedure
 
-1. Download this repo (Code → Download ZIP) or clone it:
+**Step 1 — Get the script.** Download this repo (Code → Download ZIP) or clone it:
 
 ```text
 git clone https://github.com/ArinMn/lm-studio-rehydrated-error-fix.git
 ```
 
-2. Copy `check-nul.ps1` somewhere convenient, for example your Desktop or `C:\Users\<you>\.lmstudio\`.
-3. Close LM Studio and Bionic completely. Check Task Manager — no `LM Studio.exe` process may be running. A running process can hold a lock or rewrite a file mid-check.
+Copy `check-nul.ps1` somewhere convenient, for example your Desktop or `C:\Users\<you>\.lmstudio\`.
 
-## Use
-
-**Step 1 — Check (read-only, changes nothing):**
+**Step 2 — Check (read-only, changes nothing):**
 
 ```powershell
 .\check-nul.ps1
 ```
 
-**Step 2 — Rename only the corrupted files:**
+**Step 3 — Rename only the corrupted files:**
 
 ```powershell
 .\check-nul.ps1 -Rename
@@ -45,7 +42,15 @@ git clone https://github.com/ArinMn/lm-studio-rehydrated-error-fix.git
 
 Each corrupted file is renamed with a timestamped `.nul-corrupt-` suffix, for example `window-1.json.nul-corrupt-20261130-012233`. Nothing is deleted. The corrupted file stays on disk as evidence.
 
-**Step 3 — Reopen LM Studio.** It regenerates the renamed files fresh and the Rehydrated error is gone. No chat history, models, or settings are lost — those live elsewhere (conversations in `.lmstudio\conversations\`, settings in `settings.json`, models in `.lmstudio\models\`). Only window layout and open tabs reset. Once LM Studio is open again, the local server controls are under **Local Server** in the left sidebar.
+## Verify
+
+Reopen LM Studio. It regenerates the renamed files fresh and the Rehydrated error is gone. No chat history, models, or settings are lost — those live elsewhere (conversations in `.lmstudio\conversations\`, settings in `settings.json`, models in `.lmstudio\models\`). Only window layout and open tabs reset. Once LM Studio is open again, the local server controls are under **Local Server** in the left sidebar.
+
+## Roll back
+
+Nothing is deleted, so a rename can be undone by renaming the file back to its original name. The corrupted file stays on disk with its `.nul-corrupt-<timestamp>` suffix as evidence of what the crash did.
+
+---
 
 ## What the script checks
 

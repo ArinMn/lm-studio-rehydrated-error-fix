@@ -1,4 +1,4 @@
-# 📄 Example Output
+# 📄 Example Output — Evidence from 2026-11-30
 
 [← Back to README](../README.md)
 
