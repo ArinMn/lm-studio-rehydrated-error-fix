@@ -1,0 +1,8 @@
+# Dependabot version updates (weekly).
+# Security updates are enabled separately in the repo settings.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
