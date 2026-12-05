@@ -1,4 +1,4 @@
-# 📜 Fix History
+# 📜 Fix History — Incident Log
 
 [← Back to README](../README.md)
 

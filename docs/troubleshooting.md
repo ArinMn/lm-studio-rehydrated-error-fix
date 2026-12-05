@@ -1,8 +1,8 @@
-# 🛠️ Troubleshooting
+# 🛠️ Troubleshooting — Flight Rules
 
 [← Back to README](../README.md)
 
-Every common failure and its exact fix.
+If this happens, do that. Each entry states the symptom, then the fix.
 
 ---
 

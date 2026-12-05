@@ -1,4 +1,4 @@
-# 🚀 Posting
+# 🚀 Posting — Maintainer Checklist
 
 [← Back to README](../README.md)
 
@@ -10,7 +10,7 @@ Repo layout and pre-push checklist for this project.
 
 ```text
 lm-studio-rehydrated-error-fix/
-├── README.md               ← this repo's front page (short, visual)
+├── README.md               ← this repo's front page (runbook: fix first, proof second)
 ├── check-nul.ps1           ← the fix: byte-check + rename-only, never deletes
 ├── LICENSE                 ← Apache 2.0, Copyright 2026 Arin Menasakanian
 ├── SECURITY.md             ← supported versions, private vulnerability reporting
@@ -23,19 +23,19 @@ lm-studio-rehydrated-error-fix/
 ├── .devcontainer/
 │   └── devcontainer.json   ← Codespaces prebuilds
 └── docs/
-    ├── install.md          ← full setup, manual commands, copy-paste rules
+    ├── install.md          ← runbook procedure, manual commands, copy-paste rules
     ├── architecture.md     ← how the error happens, the fix algorithm, safety rules
     ├── example-output.md   ← the full real check output (2026-11-30)
     ├── measured-results.md ← file-by-file numbers from both LM Studio incidents
-    ├── troubleshooting.md  ← every common failure, what was ruled out
+    ├── troubleshooting.md  ← flight rules: if this happens, do that
     ├── fix-history.md      ← incident history — what broke, what changed, why
     ├── posting.md          ← this page
     └── images/
-        ├── how-it-happens.svg  ← snake diagram: how the error happens (6 steps)
-        └── the-fix.svg         ← snake diagram: the fix (7 steps)
+        ├── how-it-happens.svg  ← runbook-rail diagram: how the error happens (6 steps)
+        └── the-fix.svg         ← runbook-rail diagram: the fix (7 steps)
 ```
 
-GitHub renders the tables and callouts in these files natively. The snake diagrams are standalone SVG files under `docs/images/`, linked from the README and `docs/architecture.md`.
+GitHub renders the tables and callouts in these files natively. The runbook-rail diagrams are standalone SVG files under `docs/images/`, linked from the README and `docs/architecture.md`.
 
 ---
 
@@ -43,7 +43,7 @@ GitHub renders the tables and callouts in these files natively. The snake diagra
 
 1. Verify every file is non-empty and has the correct content — run the check script's logic against the incident tables before announcing the repo.
 2. Keep the README short — the detail lives in `docs/`, linked from the README. Do not paste the full incident tables back into the README.
-3. **Never commit a full `mcp.json`, a token, or any other credential.** A full working `mcp.json` contains other servers and, in at least one case on the reference PC, an authorisation token in a header. During troubleshooting, `ng-mcp.json` / `mcp.json` were pasted into a chat session and contained live GitHub and Meta API credentials — those credentials should be rotated, and no credential value is reproduced anywhere in this repo.
+3. **Never commit a full `mcp.json`, a token, or any other credential.** A full working `mcp.json` contains other servers and, in at least one case on the reference PC, an authorization token in a header. During troubleshooting, `ng-mcp.json` / `mcp.json` were pasted into a chat session and contained live GitHub and Meta API credentials — those credentials should be rotated, and no credential value is reproduced anywhere in this repo.
 4. Replace the example user path (`Arin-Mn`) in the docs with your own Windows user folder if you are not the reference user — or keep it as the worked example and add your own path alongside.
 5. **Run the check script once from the repo copy before announcing:** `.\check-nul.ps1` on a Windows machine with a `.lmstudio` folder. If it prints a clean/corrupt table, the repo copy is good. This has not been done yet for this adapted LM Studio version — it was built on a machine with no PowerShell (tracked in Issue #1). Do not claim the script was run until it has been.
 6. US spelling throughout (maximizes, not maximises). Check the whole repo, not just the README.

@@ -6,9 +6,15 @@ How the Rehydrated error happens, how the fix works, and the rules that keep the
 
 ---
 
-## How it works
+## The system
 
 LM Studio is an Electron app. At startup, it **rehydrates** its saved state: it reads JSON files from disk — window layout, project registry, model indexes, backend preferences, conversations — and parses them with `JSON.parse` to rebuild the session.
+
+Bionic runs as a child window (renderer) inside the same LM Studio Electron process — there is no separate `bionic.exe` — which is why the same corruption hits Bionic and why the dialog says "Failed to Start LM Studio" even when you opened Bionic. The Bionic side is documented in the [sister repo](https://github.com/ArinMn/bionic-rehydrated-error-fix).
+
+## Failure mode
+
+A PC crash, black screen, or login hang while the app is writing a state file zero-fills it: every byte becomes NUL (`0x00`). The next startup reads a file that starts with a NUL byte, `JSON.parse` fails at line 1, column 1, and the app shows the Rehydrated error dialog and stops. The error is **not** written to `main.log`, because it happens in the renderer process, not the main process.
 
 ![How the error happens](https://raw.githubusercontent.com/ArinMn/lm-studio-rehydrated-error-fix/main/docs/images/how-it-happens.svg)
 
@@ -18,10 +24,6 @@ LM Studio is an Electron app. At startup, it **rehydrates** its saved state: it 
 4. **JSON.parse Fails** — Line 1, Column 1
 5. **Rehydrated Error** — Dialog on Start
 6. **LM Studio Won't Start** — No Way Past It
-
-A PC crash, black screen, or login hang while the app is writing a state file zero-fills it: every byte becomes NUL (`0x00`). The next startup reads a file that starts with a NUL byte, `JSON.parse` fails at line 1, column 1, and the app shows the Rehydrated error dialog and stops. The error is **not** written to `main.log`, because it happens in the renderer process, not the main process.
-
-Bionic runs as a child window (renderer) inside the same LM Studio Electron process — there is no separate `bionic.exe` — which is why the same corruption hits Bionic and why the dialog says "Failed to Start LM Studio" even when you opened Bionic. The Bionic side is documented in the [sister repo](https://github.com/ArinMn/bionic-rehydrated-error-fix).
 
 ## The fix algorithm
 
@@ -37,17 +39,17 @@ Bionic runs as a child window (renderer) inside the same LM Studio Electron proc
 
 The fix works in a fixed order: **close** first, then **check**, then **rename only what is corrupt**, then **reopen**. Never rename before checking, and never delete.
 
-## Why byte counting, not JSON validation
+## Detection rule — why byte counting, not JSON validation
 
 PowerShell `ConvertFrom-Json` **falsely reports NUL-filled files as VALID**. A JSON-validity check is a false positive and must never be the only check. The reliable check is counting NUL (zero) bytes with `Get-Content -AsByteStream` piped to `Where-Object { $_ -eq 0 }`, then `.Count`. Only the byte count exposes the corruption.
 
 A file is corrupt when it is **empty** or when it contains **any** NUL byte. The threshold is not 100% NUL: a file that is half NUL is still unparseable, and an empty file breaks `JSON.parse` the same way a NUL-filled one does.
 
-## Why `.internal` must be named explicitly
+## Detection rule — why `.internal` must be named explicitly
 
 Python's `**` glob never descends into hidden folders, so a scan that only checks `conversations/` never sees `.internal/` — and `.internal/` is where most of the corrupted files live (11 of the 12 files in the 2026-12-03 incident). The first scan in that incident found only 1 corrupted conversation file; the corrected scan, naming `.internal` explicitly, found the other 11. Every check must name the `.internal` paths explicitly: `.lmstudio\.internal\` and `.lmstudio\.internal\ui-state\`.
 
-## Rules that keep the fix safe
+## Safety rules
 
 - **Rename, never delete.** The timestamped `.nul-corrupt-` suffix preserves the corrupted file for evidence and lets the app regenerate a fresh one. Deleting destroys the only record of what the crash did.
 - **Rename only confirmed corrupt files.** A clean file (0 NUL bytes, non-empty) is left untouched. Guessing costs data.

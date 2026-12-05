@@ -1,53 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-521 -341 1042 642" width="1042" height="642" font-family="Arial, Helvetica, sans-serif">
-<rect x="-10000" y="-10000" width="20000" height="20000" fill="white"/>
-<text x="0" y="-296.0" text-anchor="middle" font-size="34" font-weight="bold" fill="#111111">LM Studio Rehydrated Error Fix – 7 Steps</text>
-<path d="M 152.2 139.5 A 140 140 0 0 0 279.5 12.2" fill="none" stroke="#90CF03" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="290.8,0.9 269.7,64.8 226.9,22.0" fill="#90CF03"/>
-<text x="257.4" y="76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">01</text>
-<line x1="239.0" y1="122.0" x2="239.0" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="239.0" cy="99.0" r="4" fill="#333333"/>
-<text x="239.0" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Close LM Studio</text>
-<text x="239.0" y="194.0" text-anchor="middle" font-size="17" fill="#111111">And Bionic Too</text>
-<path d="M 279.5 -12.2 A 140 140 0 0 0 152.2 -139.5" fill="none" stroke="#85096A" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="140.9,-150.8 204.8,-129.7 162.0,-86.9" fill="#85096A"/>
-<text x="216.2" y="-117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">02</text>
-<line x1="262.0" y1="-99.0" x2="284.0" y2="-99.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="239.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="276.0" y="-107.0" text-anchor="start" font-size="17" font-weight="bold" fill="#111111">Byte-Check .internal</text>
-<text x="276.0" y="-87.0" text-anchor="start" font-size="17" fill="#111111">Name Paths Explicitly</text>
-<path d="M 127.8 -139.5 A 140 140 0 0 0 0.5 -12.2" fill="none" stroke="#159794" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-10.8,-0.9 10.3,-64.8 53.1,-22.0" fill="#159794"/>
-<text x="22.6" y="-76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">03</text>
-<line x1="41.0" y1="-122.0" x2="41.0" y2="-166.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="41.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="41.0" y="-168.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Flag Any NUL Byte</text>
-<text x="41.0" y="-148.0" text-anchor="middle" font-size="17" fill="#111111">And Empty Files</text>
-<path d="M -0.5 12.2 A 140 140 0 0 1 -127.8 139.5" fill="none" stroke="#6D7689" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-139.1,150.8 -118.0,86.9 -75.2,129.7" fill="#6D7689"/>
-<text x="-63.8" y="117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">04</text>
-<line x1="-41.0" y1="122.0" x2="-41.0" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-41.0" cy="99.0" r="4" fill="#333333"/>
-<text x="-41.0" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Rename Only</text>
-<text x="-41.0" y="194.0" text-anchor="middle" font-size="17" fill="#111111">Corrupted Files</text>
-<path d="M -152.2 139.5 A 140 140 0 0 1 -279.5 12.2" fill="none" stroke="#00A4DE" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-290.8,0.9 -226.9,22.0 -269.7,64.8" fill="#00A4DE"/>
-<text x="-257.4" y="76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">05</text>
-<line x1="-239.0" y1="122.0" x2="-239.0" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-239.0" cy="99.0" r="4" fill="#333333"/>
-<text x="-239.0" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Never Delete</text>
-<text x="-239.0" y="194.0" text-anchor="middle" font-size="17" fill="#111111">.nul-corrupt- Suffix</text>
-<path d="M -279.5 -12.2 A 140 140 0 0 1 -152.2 -139.5" fill="none" stroke="#1A5882" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-140.9,-150.8 -162.0,-86.9 -204.8,-129.7" fill="#1A5882"/>
-<text x="-216.2" y="-117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">06</text>
-<line x1="-262.0" y1="-99.0" x2="-284.0" y2="-99.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-239.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="-276.0" y="-107.0" text-anchor="end" font-size="17" font-weight="bold" fill="#111111">Reopen LM Studio</text>
-<text x="-276.0" y="-87.0" text-anchor="end" font-size="17" fill="#111111">Files Regenerate</text>
-<path d="M -127.8 -139.5 A 140 140 0 0 1 -0.5 -12.2" fill="none" stroke="#90CF03" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="10.8,-0.9 -53.1,-22.0 -10.3,-64.8" fill="#90CF03"/>
-<text x="-22.6" y="-76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">07</text>
-<line x1="-41.0" y1="-122.0" x2="-41.0" y2="-222.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-41.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="-41.0" y="-224.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Back to Work</text>
-<text x="-41.0" y="-204.0" text-anchor="middle" font-size="17" fill="#111111">No Data Lost</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 726" width="900" height="726" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="900" height="726" fill="white"/>
+<text x="450" y="44" text-anchor="middle" font-size="30" font-weight="bold" fill="#1F2937">The fix — 7 steps</text>
+<line x1="60" y1="102" x2="60" y2="654" stroke="#9CA3AF" stroke-width="3"/>
+<rect x="100" y="80" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="80" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="90" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="113" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">01</text>
+<text x="124" y="107" font-size="19" font-weight="bold" fill="#111827">Close LM Studio</text>
+<text x="124" y="130" font-size="16" fill="#4B5563">And Bionic too</text>
+<polygon points="60,166 53,153 67,153" fill="#6B7280"/>
+<rect x="100" y="172" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="172" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="182" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="205" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">02</text>
+<text x="124" y="199" font-size="19" font-weight="bold" fill="#111827">Byte-Check .internal</text>
+<text x="124" y="222" font-size="16" fill="#4B5563">Name paths explicitly</text>
+<polygon points="60,258 53,245 67,245" fill="#6B7280"/>
+<rect x="100" y="264" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="264" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="274" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="297" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">03</text>
+<text x="124" y="291" font-size="19" font-weight="bold" fill="#111827">Flag Any NUL Byte</text>
+<text x="124" y="314" font-size="16" fill="#4B5563">And empty files</text>
+<polygon points="60,350 53,337 67,337" fill="#6B7280"/>
+<rect x="100" y="356" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="356" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="366" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="389" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">04</text>
+<text x="124" y="383" font-size="19" font-weight="bold" fill="#111827">Rename Only</text>
+<text x="124" y="406" font-size="16" fill="#4B5563">Corrupted files</text>
+<polygon points="60,442 53,429 67,429" fill="#6B7280"/>
+<rect x="100" y="448" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="448" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="458" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="481" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">05</text>
+<text x="124" y="475" font-size="19" font-weight="bold" fill="#111827">Never Delete</text>
+<text x="124" y="498" font-size="16" fill="#4B5563">.nul-corrupt- suffix</text>
+<polygon points="60,534 53,521 67,521" fill="#6B7280"/>
+<rect x="100" y="540" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="540" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="550" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="573" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">06</text>
+<text x="124" y="567" font-size="19" font-weight="bold" fill="#111827">Reopen LM Studio</text>
+<text x="124" y="590" font-size="16" fill="#4B5563">Files regenerate</text>
+<polygon points="60,626 53,613 67,613" fill="#6B7280"/>
+<rect x="100" y="632" width="760" height="64" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<rect x="100" y="632" width="6" height="64" fill="#1F7A33"/>
+<rect x="38" y="642" width="44" height="44" rx="6" fill="#1F7A33"/>
+<text x="60" y="665" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="white">07</text>
+<text x="124" y="659" font-size="19" font-weight="bold" fill="#111827">Back to Work</text>
+<text x="124" y="682" font-size="16" fill="#4B5563">No data lost</text>
 </svg>
