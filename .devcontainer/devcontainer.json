@@ -1,0 +1,1 @@
+{"customizations":{"vscode":{"extensions":["ms-vscode.powershell","DavidAnson.vscode-markdownlint"]}},"image":"mcr.microsoft.com/devcontainers/base:ubuntu","name":"lm-studio-rehydrated-error-fix"}
