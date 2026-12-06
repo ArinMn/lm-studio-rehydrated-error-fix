@@ -40,12 +40,11 @@ First public release of this repo: the `check-nul.ps1` script (check + rename, n
 
 LM Studio showed the Rehydrated error again. This is the first live execution of this repo's `check-nul.ps1`: Arin ran it from `C:\AI-Workspace` (`pwsh -ExecutionPolicy Bypass -File C:/AI-Workspace/check-nul.ps1 -Rename`). **15 files were 100% NUL and renamed** with timestamp `20261206-001402`; 14 more were clean — the largest batch yet (previous: 12 files on 2026-12-03). All three conversation files were clean, so no chat data was lost; the 363 KB `gguf-metadata-cache.json` survived. The biggest single loss was `internal-engine-index.json` (718,011 bytes, 100% NUL). Full per-file table: [docs/measured-results.md](measured-results.md).
 
-**Learned:** the script works exactly as designed on its first live run — and this time the per-file list was recorded in full, unlike the 2026-12-03 incident. The reopen after the renames is pending confirmation.
+**Learned:** the script works exactly as designed on its first live run — and this time the per-file list was recorded in full, unlike the 2026-12-03 incident. LM Studio reopened clean after the renames, confirmed by Arin 2026-12-06.
 
 ## Open items
 
 - **The underlying PC crash / login hang is unexplained.** Renaming files recovers the app; it does not explain why the PC crashes during writes. If it recurs, investigate the crash (event logs, crash dumps), not just the files.
-- **The reopen after the 2026-12-06 renames is pending confirmation.** The script itself is now verified live (first run 2026-12-06: 15 files renamed, 0 deleted — Issue #1 closed). Whether LM Studio recovered on reopen has not been reported yet.
 - **The per-file list for the 2026-12-03 incident was not recorded** — only the total (12 files: 1 conversation file + 11 in `.internal\`). The 2026-12-06 incident's per-file list was recorded in full in [docs/measured-results.md](measured-results.md).
 - **The watcher.node native crash** is a separate issue from the Rehydrated error and is not fixed by this repo.
 

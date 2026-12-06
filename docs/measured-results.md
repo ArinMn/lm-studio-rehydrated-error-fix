@@ -69,7 +69,7 @@ LM Studio showed the Rehydrated error again. This run is the first live executio
 | `conversations\1796422888297.conversation.json` | 241,330 | 0 | Clean — left untouched |
 | `conversations\1796427804355.conversation.json` | 290,426 | 0 | Clean — left untouched |
 
-Outcome: the 15 corrupted files were renamed; the reopen after the renames is pending confirmation. Key points: all three conversation files were clean (no chat data lost), the 363 KB `gguf-metadata-cache.json` survived, and the biggest single loss was `internal-engine-index.json` (718,011 bytes, 100% NUL). Script output: `Renamed 15 corrupt file(s). Clean: 14. Reopen LM Studio — it regenerates the renamed files fresh.`
+Outcome: the 15 corrupted files were renamed; LM Studio reopened clean after the renames, confirmed by Arin 2026-12-06. Key points: all three conversation files were clean (no chat data lost), the 363 KB `gguf-metadata-cache.json` survived, and the biggest single loss was `internal-engine-index.json` (718,011 bytes, 100% NUL). Script output: `Renamed 15 corrupt file(s). Clean: 14. Reopen LM Studio — it regenerates the renamed files fresh.`
 
 ## Sister incident — 2026-11-28, Bionic
 
@@ -82,9 +82,9 @@ The first incident was Bionic, not LM Studio: four files in `C:\Users\Arin-Mn\.l
 | Bionic (sister repo) | 2026-11-28 | 4 files, 100% NUL | — | Renamed, Bionic recovered |
 | LM Studio | 2026-11-30 | 4 files, 100% NUL | 2 files | Renamed, LM Studio recovered |
 | LM Studio | 2026-12-03 – 2026-12-04 | 12 files (1 conversation + 11 in `.internal\`) | — | Renamed, LM Studio recovered |
-| LM Studio | 2026-12-06 | 15 files, 100% NUL | 14 files | Renamed; reopen pending confirmation |
+| LM Studio | 2026-12-06 | 15 files, 100% NUL | 14 files | Renamed; LM Studio reopened clean, confirmed 2026-12-06 |
 
-Total: 35 corrupted files renamed across four incidents, 0 files deleted, 3 confirmed recoveries (the 2026-12-06 reopen is pending confirmation).
+Total: 35 corrupted files renamed across four incidents, 0 files deleted, 4 confirmed recoveries.
 
 ---
 
