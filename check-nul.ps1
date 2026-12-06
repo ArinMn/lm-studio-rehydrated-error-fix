@@ -34,11 +34,13 @@
     apps/bionic/.internal/ and are covered by the sister repo
     (https://github.com/ArinMn/bionic-rehydrated-error-fix).
 
-    NOTE: this adapted LM Studio version has not been executed yet — there
-    is no PowerShell on the machine that built this repo. It follows the
-    sister repo's check-nul.ps1 pattern, which was verified live in the
-    2026-11-28 and 2026-11-30 incidents. Run .\check-nul.ps1 once on a
-    Windows PC with a .lmstudio folder and record the output.
+    FIRST LIVE RUN: 2026-12-06 ~00:14 PST. This script ran for the first
+    time on the reference PC (script saved to C:\AI-Workspace) and
+    renamed 15 corrupted files with timestamp 20261206-001402, 0 deleted.
+    All 15 were 100% NUL; all 3 conversation files were clean. The
+    reopen after the renames is pending confirmation — see Issue #1
+    (closed with the recorded output) and docs/measured-results.md,
+    Incident 4.
 
 .PARAMETER LmStudioRoot
     The .lmstudio folder. Default: $env:USERPROFILE\.lmstudio
