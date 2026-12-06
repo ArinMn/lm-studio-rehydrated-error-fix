@@ -64,7 +64,7 @@ The app will not start at all. There is no partial load, no fallback, and no way
 
 **Verify:** LM Studio opens and the Rehydrated error is gone. **Roll back:** nothing was deleted, so a rename can be undone by renaming the file back to its original name.
 
-> **First live run: 2026-12-06 ~00:14 PST.** This repo's `check-nul.ps1` ran for the first time on the reference PC (`pwsh -ExecutionPolicy Bypass -File C:/AI-Workspace/check-nul.ps1 -Rename`) and renamed 15 corrupted files, 0 deleted — the largest batch yet. All three conversation files were clean. The reopen after the renames is pending confirmation. Full numbers: [docs/measured-results.md](docs/measured-results.md).
+> **First live run: 2026-12-06 ~00:14 PST.** This repo's `check-nul.ps1` ran for the first time on the reference PC (`pwsh -ExecutionPolicy Bypass -File C:/AI-Workspace/check-nul.ps1 -Rename`) and renamed 15 corrupted files, 0 deleted — the largest batch yet. All three conversation files were clean. LM Studio reopened clean after the renames — confirmed by Arin 2026-12-06. Full numbers: [docs/measured-results.md](docs/measured-results.md).
 
 **Check first, rename only what is broken, reopen.**
 
@@ -111,7 +111,7 @@ Three LM Studio incidents, all fixed the same way — rename only, never delete:
 |---|---|---|---|
 | 2026-11-30 ~01:15–01:22 PST | 4 files, 100% NUL (2 more clean) | `C:\Users\Arin-Mn\.lmstudio\.internal\` | Renamed, LM Studio recovered |
 | 2026-12-03 23:55 – 2026-12-04 00:14 PST | 12 files total: 1 conversation file + 11 in `.internal\` | `.lmstudio\conversations\` and `.lmstudio\.internal\` | Renamed, LM Studio recovered |
-| 2026-12-06 ~00:14 PST | 15 files, 100% NUL (14 more clean) | `.lmstudio\.internal\` and `.lmstudio\.internal\ui-state\` | Renamed; reopen pending confirmation |
+| 2026-12-06 ~00:14 PST | 15 files, 100% NUL (14 more clean) | `.lmstudio\.internal\` and `.lmstudio\.internal\ui-state\` | Renamed; LM Studio reopened clean, confirmed 2026-12-06 |
 
 A conversation file can be a casualty too: `1793522409400.conversation.json` was emptied and corrupted in an earlier crash and still needed fixing. Check `conversations/` as well as `.internal/` — but name both paths explicitly.
 
@@ -156,7 +156,7 @@ This repo fixes the Rehydrated error in **LM Studio**. Its sister repo, [bionic-
 
 | Host | Status |
 |---|---|
-| **LM Studio** | ✅ Tested — fix verified live in the 2026-11-30 incident (4 files in `.internal\` renamed, LM Studio recovered), the 2026-12-03 incident (12 files renamed, LM Studio recovered), and the 2026-12-06 incident (15 files renamed by this repo's `check-nul.ps1` on its first live run; reopen pending confirmation) |
+| **LM Studio** | ✅ Tested — fix verified live in the 2026-11-30 incident (4 files in `.internal\` renamed, LM Studio recovered), the 2026-12-03 incident (12 files renamed, LM Studio recovered), and the 2026-12-06 incident (15 files renamed by this repo's `check-nul.ps1` on its first live run; LM Studio reopened clean, confirmed 2026-12-06) |
 | **Bionic** | See the sister repo: [bionic-rehydrated-error-fix](https://github.com/ArinMn/bionic-rehydrated-error-fix) — the same fix verified there in the 2026-11-28 incident (4 files in `apps\bionic\.internal\` renamed). This repo's script checks LM Studio paths only; Bionic paths are the sister repo's scope. |
 
 LM Studio is the host verified in this repo, in three real incidents on the reference PC — not in a lab.
